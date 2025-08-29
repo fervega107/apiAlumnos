@@ -37,4 +37,51 @@ class AlumnoController extends Controller
         return view('RegistrarAlumno');
     }
 
+    public function guardarAlumno(Request $request){
+        $datos = $request->input();
+        //dd($datos);
+
+        $alumno = new Alumno();
+        $alumno->nombre= $datos["nombre"];
+        $alumno->num_control= $datos["num_control"];
+        $alumno->fecha_nacimiento= $datos["fecha_nacimiento"];
+        $alumno->sexo= $datos["sexo"];
+        $alumno->especialidad= $datos["especialidad"];
+        $alumno->save();
+
+        //si los datos del formulario coinciden con la base datos
+        //Alumno::create($datos);
+         
+         return redirect('/alumnos');
+
+    }
+
+    public function eliminarAlumno($id){
+
+        $alumno = Alumno::find($id);
+        $alumno->delete();
+        return redirect('/alumnos');
+    }
+
+    public function editarAlumno($id){
+         $alumno = Alumno::find($id);
+         return view('EditarAlumno',compact('alumno'));
+
+    }
+
+    public function actualizarAlumno($id, Request $request){
+        $alumno = Alumno::find($id);
+        $datos = $request->input();
+    
+        // no se crea   //$alumno = new Alumno();  
+        $alumno->nombre= $datos["nombre"];
+        $alumno->num_control= $datos["num_control"];
+        $alumno->fecha_nacimiento= $datos["fecha_nacimiento"];
+        $alumno->sexo= $datos["sexo"];
+        $alumno->especialidad= $datos["especialidad"];
+        $alumno->save();
+         
+         return redirect('/alumnos');
+
+    }
 }
